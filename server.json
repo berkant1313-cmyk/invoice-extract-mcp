@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.berkant1313-cmyk/invoice-extract-mcp",
+  "title": "Invoice & Receipt Extract",
+  "description": "Turn invoices and receipts (PDF, photo, text) into structured JSON with VAT, total and IBAN checks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://fatura-api-lunafzai.pages.dev/",
+  "repository": { "url": "https://github.com/berkant1313-cmyk/invoice-extract-mcp", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fatura-api-lunafzai.pages.dev/mcp",
+      "headers": [
+        { "name": "Authorization", "description": "Bearer <your API key>. Buy a prepaid pack at https://fatura-api-lunafzai.pages.dev/ to get a key.", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}
