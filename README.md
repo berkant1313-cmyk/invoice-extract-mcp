@@ -21,3 +21,4 @@ Remote MCP server that turns an invoice or receipt (PDF, PNG, JPEG, WebP or plai
 ```
 
 `worker.js` is the open connector code (MIT). The extraction API itself is a hosted service by Luna group L.L.C-FZ, Dubai. Support: info@lunafzai.com
+
