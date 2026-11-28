@@ -1,0 +1,29 @@
+name: Publish to MCP Registry
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: sigstore/cosign-installer@v3
+      - name: Download and verify mcp-publisher
+        run: |
+          os=$(uname -s | tr '[:upper:]' '[:lower:]'); arch=amd64
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          f="mcp-publisher_${os}_${arch}.tar.gz"
+          curl -fsSLO "$base/$f"; curl -fsSLO "$base/$f.sigstore.json"
+          cosign verify-blob "$f" --bundle "$f.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          tar xzf "$f" mcp-publisher; rm -f "$f" "$f.sigstore.json"
+      - name: Login (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
